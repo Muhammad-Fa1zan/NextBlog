@@ -11,9 +11,9 @@ interface user {
 }
 
 
-const Home = ({ user }: { user: user }) => {
+const Home = ({ user }: { user: user | null }) => {
   return (
-     <main className="min-h-screen bg-gradient-to-br from-zinc-800 to-gray-600 flex items-center justify-center p-8">
+    <main className="min-h-screen bg-gradient-to-br from-zinc-800 to-gray-600 flex items-center justify-center p-8">
       <div className="bg-zinc-800 px-5 py-5 mx-auto rounded-2xl shadow-2xl w-[fit-content] ">
         <h1 className="text-5xl font-bold text-white mb-4">
           Welcome {user ? user.name : 'to Blog App'}

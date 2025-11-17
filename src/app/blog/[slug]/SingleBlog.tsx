@@ -15,7 +15,7 @@ type Post = {
   image?: string;
 };
 
-const BlogClient = ({ post }: { post: Post }) => {
+const BlogClient = ({ post }: { post: Post}) => {
 
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100 py-12 px-4 sm:px-6 lg:px-8">
