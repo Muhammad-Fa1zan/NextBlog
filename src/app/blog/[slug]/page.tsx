@@ -1,5 +1,5 @@
 import prisma from '@/lib/prisma';
-import BlogClient from './BlogClient';
+import BlogClient from './SingleBlog';
 
 
 type Post = {
@@ -8,8 +8,11 @@ type Post = {
   slug: string;
   content: string;
   author: { name: string; email: string };
-  createdAt: string;
+  createdAt: string | Date;
   tags: string;
+  authorId : string,
+  commnets : string,
+  link : string,
 };
 const Blogslug = async ({ params }: { params: { slug: string } }) => {
   const posts = await prisma.post.findMany({

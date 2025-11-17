@@ -20,7 +20,7 @@ const PostBlog = () => {
   const [message, setMessage] = useState<string>('');
   const [form, setForm] = useState<Post>({ title: '', content: '', tag: '' });
 
-  const checkTrim = form.title.trim() === '' || form.content.trim() === '';
+  const checkTrim = form.title.trim() === '' || form.content.trim() === '' || form.tag.trim() === '';
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });

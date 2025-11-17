@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FiEdit2, FiTrash2 } from "react-icons/fi";
 
+
 interface Post {
   id: string;
   title: string;
@@ -19,8 +20,11 @@ interface Post {
 interface User {
   id: string;
   name?: string;
+  role?: string;
   email?: string;
   posts?: Post[];
+  createdAt?: string
+  location ?: string
 }
 
 export default function ProfilePage() {
@@ -45,8 +49,10 @@ export default function ProfilePage() {
           return;
         }
         const data = await res.json();
+        console.log(data);
         setUserData(data?.user ?? null);
         setUserPosts(Array.isArray(data?.user?.posts) ? data.user.posts : null);
+        console.log(userData?.role + 'role');
       } catch (error) {
         console.error('fetch /api/user error', error);
         setUserData(null);
@@ -55,7 +61,6 @@ export default function ProfilePage() {
         setLoading(false);
       }
     };
-
     fetchUser();
   }, [pathname]);
 
@@ -87,10 +92,18 @@ export default function ProfilePage() {
     }
   };
 
+
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100">
       {!userData || !userPosts ? (
-        <p>Loading...</p>
+        <div className="min-h-screen bg-gradient-to-br from-zinc-900 to-zinc-800 text-zinc-100 py-10">
+          <div className="max-w-7xl mx-auto px-4 lg:px-8">
+            <div className="flex items-center justify-center h-screen">
+              <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-zinc-100"></div>
+              <p className="ml-4 text-zinc-100">Loading...</p>
+            </div>
+          </div>
+        </div>
       ) : (
         <>
           {toast && (
@@ -125,7 +138,7 @@ export default function ProfilePage() {
                       <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-zinc-100 to-zinc-400 bg-clip-text text-transparent">
                         {userData?.name ?? 'Your name'}
                       </h1>
-                      <p className="text-zinc-400 text-sm">Full Stack Developer</p>
+                      <p className="text-zinc-400 text-sm">{userData?.role ?? 'no role'}</p>
                     </div>
                     <button className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-lg text-sm font-medium transition-colors border border-zinc-700">
                       Edit Profile
@@ -153,7 +166,7 @@ export default function ProfilePage() {
                       </div>
                       <div>
                         <p className="text-xs text-zinc-500">Joined</p>
-                        <p className="text-sm">January 2024</p>
+                        <p className="text-sm">{userData?.createdAt?.slice(0, 10) ?? '—'}</p>
                       </div>
                     </div>
 
@@ -166,7 +179,7 @@ export default function ProfilePage() {
                       </div>
                       <div>
                         <p className="text-xs text-zinc-500">Location</p>
-                        <p className="text-sm">San Francisco, CA</p>
+                        <p className="text-sm">{userData.location ?? '—'}</p>
                       </div>
                     </div>
 
@@ -192,6 +205,8 @@ export default function ProfilePage() {
               </button>
             </div>
 
+            {userPosts.length === 0 && <p className="text-zinc-400">No posts found</p>}
+
             <div className="grid gap-6 ">
               {loading ? (
                 <p className="text-zinc-400">Loading posts...</p>
@@ -207,12 +222,14 @@ export default function ProfilePage() {
                       </div>
                     </div>
                     <div className="flex justify-between px-6 pb-2 gap-3 mt-3">
-                      <button
-                        className="flex items-center gap-2 px-3 py-2 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 rounded-lg border border-blue-500/30 transition-all duration-200"
-                      >
-                        <FiEdit2 className="w-4 h-4" />
-                        <span className="text-sm font-medium">Edit</span>
-                      </button>
+                      <Link href={`/editblog/${p.id}`}>
+                        <button
+                          className="flex items-center gap-2 px-3 py-2 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 rounded-lg border border-blue-500/30 transition-all duration-200"
+                        >
+                          <FiEdit2 className="w-4 h-4" />
+                          <span className="text-sm font-medium">Edit</span>
+                        </button>
+                      </Link>
 
                       <button
                         onClick={() => setDeleteToast(true)}

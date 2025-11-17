@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { User, Calendar, BookOpen, Tag } from "lucide-react";
+import { User, Calendar, BookOpen, Tag, } from "lucide-react";
+import Link from "next/link";
 
 type Post = {
   id: string;
@@ -93,13 +94,13 @@ const BlogClient = ({ post }: { post: Post }) => {
 
         {/* --- Back Button --- */}
         <div className="pt-8 border-t border-zinc-800 text-center">
-          <a
-            href="/blog"
+          <Link
+            href="/blogs"
             className="inline-flex items-center gap-2 px-6 py-3 font-medium rounded-full text-white bg-indigo-600 hover:bg-indigo-500 transition shadow-md shadow-indigo-500/20"
           >
             <BookOpen size={18} />
             Back to All Posts
-          </a>
+          </Link>
         </div>
       </article>
 

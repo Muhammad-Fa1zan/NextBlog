@@ -107,7 +107,7 @@ export default function Navbar() {
             <Link href="/about" className="text-zinc-300 hover:text-white transition">
               About
             </Link>
-            <Link href="/blogcard" className="text-zinc-300 hover:text-white transition">
+            <Link href="/blogs" className="text-zinc-300 hover:text-white transition">
               Blog
             </Link>
 

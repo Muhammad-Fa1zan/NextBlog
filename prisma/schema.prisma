@@ -8,14 +8,16 @@ datasource db {
 }
 
 model User {
-  id        String    @id @default(cuid()) 
+  id        String    @id @default(cuid())
   name      String
+  role      String?
+  location  String?
   email     String    @unique
   password  String
-  posts     Post[]
+  createdAt DateTime  @default(now())
   comments  Comment[]
   likes     Like[]
-  createdAt DateTime  @default(now())
+  posts     Post[]
 }
 
 model Post {
@@ -25,10 +27,10 @@ model Post {
   slug      String    @unique
   createdAt DateTime  @default(now())
   authorId  String
-  author    User      @relation(fields: [authorId], references: [id])
+  tags      String?
   comments  Comment[]
   likes     Like[]
-  tags       String?
+  author    User      @relation(fields: [authorId], references: [id])
 }
 
 model Comment {
@@ -36,9 +38,9 @@ model Comment {
   content   String
   createdAt DateTime @default(now())
   authorId  String
-  author    User     @relation(fields: [authorId], references: [id])
   postId    String
   post      Post     @relation(fields: [postId], references: [id])
+  author    User     @relation(fields: [authorId], references: [id])
   likes     Like[]
 }
 
@@ -46,9 +48,9 @@ model Like {
   id        String   @id @default(cuid())
   createdAt DateTime @default(now())
   userId    String
-  user      User     @relation(fields: [userId], references: [id])
   postId    String?
-  post      Post?    @relation(fields: [postId], references: [id])
   commentId String?
   comment   Comment? @relation(fields: [commentId], references: [id])
+  post      Post?    @relation(fields: [postId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
 }

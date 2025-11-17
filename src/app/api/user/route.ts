@@ -19,6 +19,9 @@ export async function GET(req: NextRequest) {
                     id: user.id,
                     name: user.name,
                     email: user.email,
+                    role: user.role,
+                    createdAt: user.createdAt,
+                    location : userData.location,
                     posts : userData.posts
                 },
                 
