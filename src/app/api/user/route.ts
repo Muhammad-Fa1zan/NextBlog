@@ -7,20 +7,20 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(req: NextRequest) {
     try {
-        const user = await verifyToken(req);
-        if (!user) return NextResponse.json({ user: null }, { status: 401 });
+        const userToken = await verifyToken(req);
+        if (!userToken) return NextResponse.json({ user: null, message: "No token found"  }, { status: 401 });
 
-        const userData = await prisma.user.findUnique({ where: { id: user.id }, include : {posts : true}});
-        if(!userData) return NextResponse.json({ user: null }, { status: 401 });
+        const userData = await prisma.user.findUnique({ where: { id: userToken.id }, include : {posts : true}});
+        if(!userData) return NextResponse.json({ user: null, message: "No user found" }, { status: 401 });
        
         return NextResponse.json(
             {
                 user: {
-                    id: user.id,
-                    name: user.name,
-                    email: user.email,
-                    role: user.role,
-                    createdAt: user.createdAt,
+                    id: userData.id,
+                    name: userData.name,
+                    email: userData.email,
+                    role: userData.role,
+                    createdAt: userData.createdAt,
                     location : userData.location,
                     posts : userData.posts
                 },

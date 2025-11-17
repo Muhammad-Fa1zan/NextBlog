@@ -3,11 +3,6 @@ import jwt from 'jsonwebtoken';
 import prisma from './prisma';
 import { NextRequest } from 'next/server';
 
-
-
-
-
-
 const SECRET_KEY = process.env.JWT_SECRET as string;
 
 export const createToken = (user: User) => {

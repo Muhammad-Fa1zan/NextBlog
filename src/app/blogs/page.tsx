@@ -4,7 +4,7 @@ import BlogClient from "./blogs";
 
 
 export default async function BlogPage({ searchParams } : any) {
-  const page = Number(searchParams.page) || 1;
+  const page =  Number(searchParams.page) || 1;
   const limit = 6;
 
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
