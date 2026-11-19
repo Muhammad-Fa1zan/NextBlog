@@ -140,9 +140,11 @@ export default function ProfilePage() {
                       </h1>
                       <p className="text-zinc-400 text-sm">{userData?.role ?? 'no role'}</p>
                     </div>
+                    <Link href={`/editProfile/${userData?.id}`}>
                     <button className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-lg text-sm font-medium transition-colors border border-zinc-700">
                       Edit Profile
                     </button>
+                    </Link>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">

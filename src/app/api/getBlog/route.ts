@@ -15,7 +15,7 @@ export async function GET(req : NextRequest) {
       skip,
       take : limit,
       orderBy : {createdAt : 'desc'},
-      include : {author : true}
+      include : {author : true , likes : true}
     });
 
     const totalPosts = await prisma.post.count();

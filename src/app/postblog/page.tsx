@@ -1,5 +1,6 @@
 'use client'
 
+import RichTextEditor from '@/components/Editor/RichTextEditor';
 import { useAuthGuard } from '@/hooks/useAuthGuard';
 import { useRouter } from 'next/navigation';
 import React, { useState } from 'react';
@@ -12,7 +13,7 @@ interface Post {
 
 const PostBlog = () => {
 
-  const { loader } = useAuthGuard()
+  useAuthGuard()
 
   const router = useRouter();
 
@@ -124,6 +125,8 @@ const PostBlog = () => {
                     {message && (
                       <p className="text-sm text-center text-green-400">{message}</p>
                     )}
+
+                    <RichTextEditor content={form.content} onChange={(e) => setForm({ ...form, content: e })} />
 
                     {/* Submit Button */}
                     <button

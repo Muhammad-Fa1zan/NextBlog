@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { IoCreateOutline } from "react-icons/io5";
-
+import { AiOutlineLike } from "react-icons/ai";
+import { AiFillLike } from "react-icons/ai";
 type Post = {
   id: string;
   title: string;
@@ -11,7 +12,7 @@ type Post = {
   content: string;
   author: { name: string; email: string };
   createdAt: string;
-  tags: string | null; // Updated to explicitly allow null
+  tags: string | null; 
 };
 
 export default function BlogClient({
@@ -29,6 +30,7 @@ export default function BlogClient({
   const [query, setQuery] = useState("");
   const [activeTag, setActiveTag] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const [likedPostIds, setLikedPostIds] = useState<Set<string>>(() => new Set());
 
   const fetchPage = async (newPage: number) => {
     try {
@@ -52,7 +54,6 @@ export default function BlogClient({
   const sortedTags = allTags.filter(tag => tag !== '').sort();
 
   const handleTagClick = (tag: string | null) => {
-
     setActiveTag((prevTag) => (prevTag === tag ? null : tag));
     setQuery("");
   };
@@ -69,6 +70,17 @@ export default function BlogClient({
     return matchesQuery && matchesTag;
   });
 
+  const handleLike = (id: string) => {
+    setLikedPostIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
+  }
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100 py-10">
       <div className="max-w-7xl mx-auto px-4 lg:px-8">
@@ -117,31 +129,29 @@ export default function BlogClient({
             </Link>
           </div>
         </header>
-        
+
         <section className="mb-8 p-4 bg-zinc-900 border border-zinc-800 rounded-lg">
           <h2 className="text-xl font-semibold mb-3">Filter by Tag:</h2>
           <div className="flex flex-wrap gap-2">
             <button
-              onClick={() => handleTagClick(null)} 
-              className={`px-3 py-1 text-sm rounded-full transition ${
-                activeTag === null
+              onClick={() => handleTagClick(null)}
+              className={`px-3 py-1 text-sm rounded-full transition ${activeTag === null
                   ? "bg-indigo-600 text-white font-bold"
                   : "bg-zinc-700 hover:bg-zinc-600 text-zinc-200"
-              }`}
+                }`}
             >
               #All ({posts.length})
             </button>
 
-            {/* Individual Tags */}
+          
             {sortedTags.map((tag) => (
               <button
                 key={tag}
                 onClick={() => handleTagClick(tag)}
-                className={`px-3 py-1 text-sm rounded-full transition ${
-                  activeTag === tag
+                className={`px-3 py-1 text-sm rounded-full transition ${activeTag === tag
                     ? "bg-indigo-600 text-white font-bold"
                     : "bg-zinc-700 hover:bg-zinc-600 text-zinc-200"
-                }`}
+                  }`}
               >
                 #{tag}
               </button>
@@ -156,9 +166,9 @@ export default function BlogClient({
             <div className="animate-spin h-12 w-12 border-t-2 border-b-2 border-zinc-100 rounded-full" />
           </div>
         ) : visiblePosts.length === 0 ? (
-           <p className="text-zinc-400 text-center py-10">
-              No posts found matching your current filter.
-           </p>
+          <p className="text-zinc-400 text-center py-10">
+            No posts found matching your current filter.
+          </p>
         ) : (
           <div
             className={
@@ -172,9 +182,30 @@ export default function BlogClient({
                 key={post.id}
                 className="bg-zinc-900 border border-zinc-800 rounded-xl p-5 hover:shadow-xl transition"
               >
-                <div className="flex items-center gap-4">
-                  <h2 className="text-white cursor-pointer bg-zinc-700 hover:bg-zinc-600 font-bold text-lg w-10 h-10 flex items-center justify-center rounded-full transition-all duration-200 shadow-md">{post.author.name.charAt(0).toUpperCase()}</h2>
-                <h2 className="text-xl font-semibold">{post.title}</h2>
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-white cursor-pointer bg-zinc-700 hover:bg-zinc-600 font-bold text-lg w-10 h-10 flex items-center justify-center rounded-full transition-all duration-200 shadow-md">{post.author.name.charAt(0).toUpperCase()}</h2>
+                    <h2 className="text-xl font-semibold">{post.title}</h2>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h1 className="">1</h1>
+                  <button
+                    type="button"
+                    onClick={() => handleLike(post.id)}
+                    aria-label={likedPostIds.has(post.id) ? "Unlike post" : "Like post"}
+                    aria-pressed={likedPostIds.has(post.id)}
+                    className={`group rounded-full p-2 transition-colors duration-200 ease-out hover:bg-indigo-500/10 hover:text-indigo-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
+                      likedPostIds.has(post.id) ? "text-indigo-400" : "text-zinc-400"
+                    }`}
+                  >
+                    {likedPostIds.has(post.id) ? (
+                      <AiFillLike className="h-6 w-6 transition-transform duration-200 ease-out group-hover:scale-110 group-active:scale-95" />
+                    ) : (
+                      <AiOutlineLike className="h-6 w-6 transition-transform duration-200 ease-out group-hover:scale-110 group-active:scale-95" />
+                    )}
+                  </button>
+                  </div>
+
                 </div>
                 <p className="text-zinc-400 mt-2 line-clamp-3">{post.content}</p>
                 <div className="mt-4 flex items-center justify-between">
@@ -182,9 +213,8 @@ export default function BlogClient({
                     {(post.tags || "").split(",").map((tag) => (
                       <span
                         key={tag}
-                        className={`px-2 py-1 text-xs rounded-md ${
-                           tag.trim() === activeTag ? "bg-indigo-700" : "bg-zinc-700"
-                        }`}
+                        className={`px-2 py-1 text-xs rounded-md ${tag.trim() === activeTag ? "bg-indigo-700" : "bg-zinc-700"
+                          }`}
                       >
                         #{tag}
                       </span>
